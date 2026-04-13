@@ -1,0 +1,5 @@
+describe('Prueba QA IDZ', () => {
+  it('passes', () => {
+    cy.visit('https://intel.display.zones.staging.portinos.com/')
+  })
+})

@@ -11,6 +11,7 @@ describe('Login/logout caso de prueba', () => {
     cy.get(loginEmailAdress).type('mlucianarodriguez@gmail.com'); // Replace with the actual email input selector
     cy.get(Password).type('tobias22'); // Replace with the actual password input selector
     cy.get(loginButton).click(); // Replace with the actual login button selector
+    
     cy.get(Name).should('contain', 'Luciana'); // Replace with the actual selector that contains the user's name after login
     cy.get(signupButton).click(); // Replace with the actual logout button selector 
     cy.url().should('eq', 'https://automationexercise.com/'); // Replace with the expected URL after logout
@@ -20,11 +21,10 @@ describe('Login/logout caso de prueba', () => {
 describe('Signup/login button', () => {
   it('should display signup/login button', () => {
     cy.visit('https://automationexercise.com/');
-    cy.get(Name).should('contain', 'Luciana'); // Replace with the actual selector that contains the user's name after login
-    cy.get(loginEmailAdress).type('mlucianarodriguez@gmail.com'); // Replace with the actual email input selector
-    cy.get(signupButton).click(); // Replace with the actual logout button selector 
+    cy.get(signupButton).should('be.visible'); // Verifica que el botón de signup/login esté visible
+    // Si quieres continuar con el flujo de login, puedes dejar las siguientes líneas:
+    // cy.get(loginEmailAdress).type('mlucianarodriguez@gmail.com');
+    // cy.get(signupButton).click();                                                                        
   });
 });
-
-
 
